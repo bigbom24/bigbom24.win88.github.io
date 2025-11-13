@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover">
+    <title>🏆 กิจกรรมแชร์ รับทุนฟรี 100.-</title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Prompt', sans-serif;
+            text-align: center;
+            padding: 20px;
+            /* พื้นหลังไล่เฉดสีดำทองสุดหรู */
+            background: radial-gradient(circle at center top, #333333 0%, #000000 100%);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            max-width: 450px;
+            width: 90%;
+            background-color: rgba(34, 34, 34, 0.95); /* กล่องเนื้อหาโปร่งแสงเล็กน้อย */
+            padding: 35px;
+            border-radius: 15px;
+            border: 2px solid #FFD700; /* กรอบสีทอง */
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+        .top-text {
+            /* ข้อความด้านบนปุ่ม */
+            font-size: 24px;
+            font-weight: 700;
+            color: #FFD700; /* สีทอง */
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+        .share-button {
+            /* ปุ่ม "กดแชร์ให้เพื่อน/กลุ่ม" */
+            background: linear-gradient(180deg, #E53935, #B71C1C); /* แดงเข้มไล่เฉด */
+            color: white;
+            border: 3px solid #FFEB3B; 
+            padding: 18px 45px;
+            text-align: center;
+            display: inline-block;
+            font-size: 24px;
+            margin: 15px 0;
+            cursor: pointer;
+            border-radius: 50px; 
+            font-weight: bold;
+            box-shadow: 0 8px #9C1F1F;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+        }
+        .share-button:active {
+            box-shadow: 0 2px #9C1F1F;
+            transform: translateY(6px);
+        }
+        .status-message {
+            margin-top: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #00FF00;
+        }
+        .bottom-text {
+            color: #FFEB3B; /* สีเหลืองทอง */
+            margin-top: 30px;
+            font-size: 16px;
+            background-color: #1a1a1a;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 5px solid #FFD700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p class="top-text">👑 พิเศษ! แชร์กิจกรรมรับทุนฟรี 100.- ทันที!</p>
+
+        <button class="share-button" id="btnShare" onclick="shareFlexMessage()">
+            💰 กดแชร์ให้เพื่อน/กลุ่ม
+        </button>
+
+        <div id="status" class="status-message" style="display: none;"></div>
+
+        <p class="bottom-text">⚠️ รีบแชร์ก่อนหมดสิทธิ์! แคปภาพส่งให้แอดมินเพื่อรับทุนฟรี</p>
+    </div>
+
+    <script>
+        // *** LIFF ID ใหม่ล่าสุด ***
+        const LIFF_ID = "2008464608-pnD2XVqo"; 
+
+        // โครงสร้าง Flex Message พร้อมปรับสีพื้นหลังให้เข้ากับภาพ (โทนดำ-ทอง-แดง)
+        const flexMessage = {
+            "type": "bubble",
+            "hero": {
+                "type": "image",
+                // *** URL รูปภาพ Flex ใหม่ล่าสุด ***
+                "url": "https://img2.pic.in.th/pic/cf774f60-66c4-4b41-ab77-9a2ac0cb3414.jpg",
+                "size": "full",
+                "aspectRatio": "1:1", 
+                "aspectMode": "cover",
+                "action": {
+                    "type": "uri",
+                    "uri": "https://winnerslot88.com"
+                }
+            },
+            "body": {
+                "type": "box",
+                "layout": "vertical",
+                "backgroundColor": "#212121", // <--- สีดำเข้ม
+                "contents": [
+                    {
+                        "type": "text",
+                        "text": "🔥 WINNERSLOT88 แจกทุนฟรี 100.-!",
+                        "weight": "bold",
+                        "size": "lg", 
+                        "align": "center",
+                        "color": "#FFD700" // สีทอง
+                    },
+                    {
+                        "type": "text",
+                        "text": "เพียงแชร์กิจกรรมนี้ตามเงื่อนไขเพื่อรับสิทธิ์สุดพิเศษทันที",
+                        "size": "sm",
+                        "margin": "md", 
+                        "wrap": true,
+                        "align": "center",
+                        "color": "#FFFFFF"
+                    }
+                ]
+            },
+            "footer": {
+                "type": "box",
+                "layout": "vertical",
+                "spacing": "sm",
+                "backgroundColor": "#424242", // <--- สีเทาเข้ม
+                "contents": [
+                    {
+                        "type": "button",
+                        "style": "primary",
+                        "color": "#FFD700", // สีทองสำหรับปุ่มแรก
+                        "action": {
+                            "type": "uri",
+                            "label": "➡️รับทุนฟรี100.-⬅️",
+                            // *** URL ปุ่มที่ 1 ใหม่ล่าสุด ***
+                            "uri": "https://lin.ee/LIwUSmr"
+                        }
+                    },
+                    {
+                        "type": "button",
+                        "style": "secondary",
+                        "color": "#B71C1C", // สีแดงสำหรับปุ่มที่สอง
+                        "action": {
+                            "type": "uri",
+                            "label": "winnerslot88",
+                            // *** URL ปุ่มที่ 2 ใหม่ล่าสุด ***
+                            "uri": "https://winnerslot88.com"
+                        }
+                    }
+                ]
+            }
+        };
+
+        // ฟังก์ชันเริ่มต้น LIFF และ Login
+        function initializeLiff() {
+            liff.init({
+                liffId: LIFF_ID
+            }).then(() => {
+                if (!liff.isLoggedIn() && !liff.isInClient()) {
+                    liff.login();
+                }
+            }).catch((err) => {
+                console.error("LIFF initialization failed", err);
+                document.getElementById('status').style.display = 'block';
+                document.getElementById('status').innerHTML = '⚠️ LIFF ไม่สามารถเริ่มต้นได้';
+            });
+        }
+
+        // ฟังก์ชันสำหรับแชร์ Flex Message
+        async function shareFlexMessage() {
+            if (!liff.isLoggedIn()) {
+                liff.login();
+                return;
+            }
+
+            if (!liff.isApiAvailable('shareTargetPicker')) {
+                alert('ฟังก์ชัน Share Target Picker ไม่พร้อมใช้งานในเวอร์ชัน LINE ของคุณ');
+                return;
+            }
+
+            try {
+                const result = await liff.shareTargetPicker(
+                    [
+                        {
+                            "type": "flex",
+                            "altText": "พิเศษ! รับทุนฟรี 100.- จาก WINNERSLOT88",
+                            "contents": flexMessage
+                        }
+                    ],
+                    { isMultiple: true }
+                );
+
+                document.getElementById('status').style.display = 'block';
+
+                if (result) {
+                    document.getElementById('status').innerHTML = '✅ “แชร์สำเร็จ! กรุณาแคปภาพส่งแอดมิน”';
+                } else {
+                    document.getElementById('status').innerHTML = '❌ การแชร์ถูกยกเลิก';
+                }
+
+            } catch (error) {
+                console.error("Error sharing message", error);
+                document.getElementById('status').style.display = 'block';
+                document.getElementById('status').innerHTML = '⚠️ เกิดข้อผิดพลาดในการแชร์';
+            }
+        }
+
+        // เริ่มต้น LIFF เมื่อหน้าเว็บโหลด
+        window.onload = initializeLiff;
+    </script>
+</body>
+</html>
